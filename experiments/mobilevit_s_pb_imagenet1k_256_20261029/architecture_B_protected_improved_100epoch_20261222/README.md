@@ -1,4 +1,4 @@
-# Architecture B, 100-epoch mentor review
+# Architecture B, 100-epoch
 
 Architecture B keeps the width of A and retains nine spatial bins per channel
 instead of four. It led the original screen's mean EMA top-1 in epochs 3–5 at
