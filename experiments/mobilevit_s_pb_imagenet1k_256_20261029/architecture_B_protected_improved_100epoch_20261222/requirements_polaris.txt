@@ -1,0 +1,6 @@
+torch
+torchvision
+numpy
+datasets
+pyarrow
+Pillow

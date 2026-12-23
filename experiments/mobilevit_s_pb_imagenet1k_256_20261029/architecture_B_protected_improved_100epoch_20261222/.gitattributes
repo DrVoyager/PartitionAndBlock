@@ -1,0 +1,3 @@
+source/*.py text eol=lf
+source/*.sbatch text eol=lf
+source/SHA256SUMS text eol=lf
