@@ -1,0 +1,9 @@
+# Observed in the completed Architecture B archive. Use the existing Polaris environment.
+# The CUDA wheels are environment-specific. This file records versions for review.
+torch==2.11.0+cu128
+torchvision==0.26.0+cu128
+numpy==2.4.6
+datasets==5.0.1
+pyarrow==25.0.1
+Pillow==12.3.0
+huggingface-hub==1.32.0

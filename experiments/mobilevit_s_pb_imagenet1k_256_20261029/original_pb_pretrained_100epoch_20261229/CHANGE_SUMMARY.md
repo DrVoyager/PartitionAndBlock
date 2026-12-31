@@ -1,0 +1,11 @@
+# Changes relative to the completed Architecture B archive
+
+- Copied the audited historical `mobilevit_pb.py` byte for byte. Selected the epoch-93 constructor settings explicitly. Kept its four protected convolutions, 2?2 pool, learned fill and original concatenation MLP. Removed the Architecture B construction wrapper from the new experiment.
+- Ported `train_pretrained.py` and retained its training arithmetic and epoch boundaries. Dropped the additional reference substitution validation and startup branch override. Ordinary validation now calls the complete historical model. Kept the branch gradient and embedding diagnostics. Validation reads the batch size from the same policy used in the saved export record.
+- Copied `calibrated_evaluation.py` and `numerical_safety.py` byte for byte. Extracted only used data, EMA, sanity and checkpoint helpers from the archived historical trainer into `training_support.py`. The legacy CLI, pilot training gate and old training entry point were excluded.
+- Retained direct backbone mapping, removed the unused classifier-subspace initialization option, and made the transfer report explicit. Added scoped weights-only loading for the checksum-verified baseline file. The P&B branches keep their original initialization.
+- Preserved the batch launcher resource requests, time estimate and signal forwarding. Changed run/launcher names, isolated outputs, added manifest/recipe and cluster checks, and added sampler/history compatibility guards. CPU-only tests mock the allocation context. They do not change the deployed recipe.
+- At deployment review, added a fresh-only GPU compatibility check inside the first allocation. It runs in a separate process and exercises finite branch gradients plus raw and EMA calibration on a synthetic fixture. Production reads the real dataset and starts with fresh state.
+- Saved audited references, locked configuration, isolated tests, tensor mapping, checksum manifest and the [review diff](review.diff). Deleted lines in the diff show changes relative to the archived trainer. Runtime source is under `source/`.
+
+No pre-existing source, run or checkpoint is part of this patch. The new experiment is suitable for review and separately authorized preflight.
